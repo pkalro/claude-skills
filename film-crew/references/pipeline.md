@@ -11,6 +11,8 @@
   <video>-cut<N>.sketch    # backups before each rebuild
   frames/                  # validator output: sNN.png per scene + sheet.png
   crew/                    # every role's notes, scripts, reviews, fix lists
+  crew/NARRATION-v<n>.md   # read-aloud sheet for the creator (see §2a)
+  crew/DECISIONS.md        # producer decisions made while the creator was away
 ```
 
 Sketchreel: clone `sketchreel` (the app is a single `index.html`) and use its `tools/validate.py`:
@@ -27,10 +29,40 @@ Put the exact validate command in BRIEF.md so every subagent uses the same one.
 | Gate | Pass condition |
 | --- | --- |
 | After Plan | Research has a fact bank with SOLID/HEDGE/DISPUTED tags, dates and source URLs; the director has a beat sheet that follows the creator's structure with a bridge question between every scene; marketing has a title, a 15-second promise and open loops. |
-| After Script | No technical blockers left; the lay reviewer can answer the video's core questions in their own words; runtime estimate inside target; every line ≤ 20 words; arithmetic checked in Python and pasted as NOTE lines. |
+| After Script | No technical blockers left; the lay reviewer can answer the video's core questions in their own words; the fresh reader PASSES (0 BROKEN, ≤ 5 IMPLIED, none in the key deep dives); the narration coach's flags are resolved; runtime at the creator's reading pace inside target; every line ≤ 20 words; arithmetic checked in Python and pasted as NOTE lines; read-aloud sheet delivered. |
 | After Build | Validator clean; the animator has looked at the contact sheet and mid-scene renders of the hard scenes; every say line matches the script. |
-| After Cut review | All blockers fixed; must-fix sync and clutter items fixed; the producer has looked at the sheet. |
+| After Cut review | All blockers fixed; must-fix sync and clutter items fixed; pace check passed (nothing faster than the calm defaults); text-on-icon/edge/line and cropping checked by eye on frames; the producer has looked at the sheet. |
 | Ship | Loaded into Sketchreel; creator has the sheet + script; "before recording" checklist given (names to fill, live UI wording to check, news to re-check). |
+
+## 2a. Stage 2 in detail (script)
+
+1. **Writer** drafts `SCRIPT-v1.md` and `NARRATION-v1.md`.
+2. **In parallel:** script reviewer · technical reviewer · general (lay) reviewer · narration coach · fresh reader (a new agent every time).
+3. **Merged revision** by the writer. Conflict priority: technical > fresh reader (links) > general > narration coach > craft.
+4. **Writer's cold read** of the new sheet, top to bottom, fixing any line that doesn't follow.
+5. **Deliver** `NARRATION-v2.md` to the creator to read aloud. If the fresh reader failed, run a new one on v2 before delivering.
+
+After any big cut (runtime trims, scene merges), rerun the narration coach and a new fresh reader: cuts are where links break.
+
+**Read-aloud sheet format** (`NARRATION-vN.md`): only what the creator says, nothing to see.
+
+```
+# <title>: read-aloud sheet vN  (~mm:ss at 136 wpm)
+Press Space at the start of each line.
+
+| Say | How |
+| --- | --- |
+| Kubernetes | KOO-ber-NET-eez |
+
+## 1 · Cold open
+1. First spoken line.
+2. Next line.
+(pause 1 s)
+## 2 · Requirements
+3. …
+```
+
+Numbered lines run through the whole video; scene headers match the app's scene numbers; "(pause n s)" marks deliberate pauses; no VISUAL notes, NOTE lines or tags.
 
 ## 3. Running a review round
 
@@ -47,7 +79,7 @@ Put the exact validate command in BRIEF.md so every subagent uses the same one.
 
 ## 4. Runtime
 
-Set a target in BRIEF.md and let it move when the creator asks for more explanation ("clarity beats length"). Say-line speech at the chosen wpm is the floor: if the lines alone exceed the target, either cut lines or raise the target; trimming animation won't help. Tell the creator when the length grows and why.
+Time everything at the creator's own reading pace (e.g. 136 wpm normal, 124 wpm in slow deep dives), not the app's default `wpm`, which runs ahead of his voice. Set a target in BRIEF.md and let it move when the creator asks for more explanation ("clarity beats length"). Say-line speech at the chosen wpm is the floor: if the lines alone exceed the target, either cut lines or raise the target; trimming animation won't help. Tell the creator when the length grows and why. Default ceiling ~16–18 min: the creator found 26 min too long.
 
 ## 5. Things that went wrong before (and the fix)
 
@@ -57,3 +89,7 @@ Set a target in BRIEF.md and let it move when the creator asks for more explanat
 - **A toy example with two valid answers**: the writer must check uniqueness, not only that the intended answer works.
 - **Reused boards leaking old names or regional examples** after a rewrite: grep the `.sketch` for every removed term.
 - **Thumbnails passing metrics but rejected by the creator**: tidy ≠ enticing. Judge in a mock feed against real-looking competitors and show the creator options before polishing.
+- **Animation running ahead of the narration** (moves, routes and bursts too fast to follow): use the calm motion defaults in lessons.md and add a pace check to every cut review.
+- **Text sitting on icons, box edges or lines** passed the validator (it only checks text on text): the editor checks by eye on rendered frames.
+- **Fresh reader passing falsely** because the agent had seen an earlier draft: spawn a new one every time.
+- **Waiting on approvals while the creator is away**: if they said not to wait, the producer decides, logs it in `crew/DECISIONS.md`, and reports.

@@ -11,3 +11,5 @@ ENDS ON: the question that pulls into the next scene
 ```
 
 End the file with: a creator-note checklist (note → scene/lines), removed items, the Python check log, and a change log per revision.
+
+Alongside it, the writer produces the read-aloud sheet `NARRATION-vN.md` (SAY lines only, numbered, pronunciation box, "(pause n s)" marks; format in `references/pipeline.md` §2a). Write SAY lines as speech: no colon labels, varied openers, explicit links (because / so / which means) between lines.

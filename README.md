@@ -4,7 +4,7 @@ Reusable skills for Claude (claude.ai, Claude Code and the Claude Agent SDK).
 
 | Skill | What it does |
 | --- | --- |
-| [`film-crew`](film-crew/SKILL.md) | Runs an AI film crew (director, researcher, script writer, script/technical/lay reviewers, designer, animator, editor, digital marketer, plus packaging roles) to plan, write, fact-check, animate and package a first-principles whiteboard explainer video in [Sketchreel](https://github.com/pkalro/sketchreel). |
+| [`film-crew`](film-crew/SKILL.md) | Runs an AI film crew (director, researcher, script writer, script/technical/lay reviewers, narration coach, fresh reader (link checker), designer, animator, editor, digital marketer, plus packaging roles) to plan, write, fact-check, animate and package a first-principles whiteboard explainer or system-design video in [Sketchreel](https://github.com/pkalro/sketchreel). |
 
 ## Install
 
